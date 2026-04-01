@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Cost Management Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <main>
+            <div class="panel">
+                <h1>🛡️ Metal Cost Calculator</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.9rem;">중국 → 베트남 수입 원가 통합 산출기 (LME 기반)</p>
+                
+                <div class="calculator-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="input-group">
+                        <label class="input-label">원소재가 (LME/Base)</label>
+                        <input type="number" id="basePrice" class="input-field" value="2500" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">가공비 (Process Fee)</label>
+                        <input type="number" id="processFee" class="input-field" value="150" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">자재 선택 (Material)</label>
+                        <select id="materialType" class="input-field">
+                            <option value="nickel">양백 (Nickel Silver)</option>
+                            <option value="sus">스테인리스 (SUS 304/301)</option>
+                            <option value="steel" selected>냉연/도금강판 (SPCC/EGI/GI)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">물류/통관비 ($/ton)</label>
+                        <input type="number" id="logisticsFee" class="input-field" value="80">
+                    </div>
+                </div>
+
+                <div class="panel result-card">
+                    <div class="input-label" style="color: var(--accent-blue)">최종 도착가 (Landed Cost)</div>
+                    <div class="cost-value" id="landedCost">$ 0.00</div>
+                    <div class="input-label" style="font-size: 0.75rem; color: var(--text-secondary);">
+                        * 관세율: <span id="displayDuty">0</span>% | 반덤핑세: <span id="displayAD">0</span>% | VAT: 10% 미포함
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top: 1.5rem;">
+                <h2>📦 Supply Chain Strategy</h2>
+                <ul class="strategy-list">
+                    <li><strong>Form E (ACFTA) 필구:** 모든 계약 시 원산지 증명서 발급 조건 명시 (기본 관세 0% 방어)</li>
+                    <li><strong>현지 소싱 검토:** 반덤핑세(37.13%) 발생 시 베트남 현지 제강사(Posco-VST 등) 우선 소싱</li>
+                    <li><strong>수입선 다변화:** 규제 중력이 낮은 한국/인도산 소싱처 분산으로 리스크 완화</li>
+                </ul>
+            </div>
+        </main>
+
+        <aside>
+            <div class="panel">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem;">📊 Risk Registry</h2>
+                <div class="risk-grid">
+                    <div class="risk-item low">
+                        <div>
+                            <div style="font-weight: 700;">양백 (Nickel Silver)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">규제 리스크 낮음</div>
+                        </div>
+                        <span class="badge badge-low" style="margin-left: auto;">Low</span>
+                    </div>
+                    <div class="risk-item medium">
+                        <div>
+                            <div style="font-weight: 700;">스테인리스 (SUS)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">MoIT 반덤핑 연장 중</div>
+                        </div>
+                        <span class="badge badge-med" style="margin-left: auto;">Med</span>
+                    </div>
+                    <div class="risk-item high">
+                        <div>
+                            <div style="font-weight: 700;">도금강판 (SPCC/EGI)</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">최대 37.13% AD 적용</div>
+                        </div>
+                        <span class="badge badge-high" style="margin-left: auto;">High</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+                    <div class="input-label">Latest AD Update</div>
+                    <div style="font-size: 0.85rem; color: var(--accent-red); font-weight: 600;">2026.03.31 - SPCC 5년 연장 가동</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
